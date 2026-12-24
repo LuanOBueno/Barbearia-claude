@@ -10,7 +10,9 @@ Site em preto e dourado com agendamento online (HTML, CSS e JS puros, Supabase, 
 - A oferta "corte por R$ 30" está no `index.html`; o agendamento usa o preço da tabela.
 
 ## Banco de dados
-- Migrações em `supabase/migrations` (já aplicadas no projeto `barbearia-elite`).
+- Banco oficial deste repositório: projeto Supabase `Barbearia-claude`.
+- A migração-base completa está em `supabase/migrations/20261224053413_migracao_completa_barbearia_claude.sql` e corresponde ao schema aplicado no projeto novo.
+- Migrações antigas do projeto anterior foram preservadas em `supabase/migrations_archive/` apenas para histórico.
 - Dias fechados: cadastre no painel (`admin.html`). Já vêm 25/12/2026 e 01/01/2027.
 - No plano gratuito o Supabase pausa projetos com pouco uso por 7 dias e não faz backup automático.
 
