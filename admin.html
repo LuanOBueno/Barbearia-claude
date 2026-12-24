@@ -31,6 +31,16 @@
             <button class="btn btn-linha btn-mini" id="atualizar" type="button">Atualizar</button>
         </div>
         <div id="lista"></div>
+        <section class="fechados">
+            <h2>Dias fechados</h2>
+            <p>Feriados e folgas. Nesses dias o site não aceita agendamento.</p>
+            <form id="formFechado">
+                <label class="campo">Data<input type="date" name="dia" required></label>
+                <label class="campo">Motivo (aparece no site)<input name="motivo" maxlength="80"></label>
+                <button class="btn btn-ouro btn-mini">Fechar este dia</button>
+            </form>
+            <ul id="listaFechados"></ul>
+        </section>
     </div>
     <p id="aviso" class="aviso" role="status"></p>
 </main>

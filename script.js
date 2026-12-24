@@ -87,6 +87,8 @@ const curta = t => t.slice(0, 5).replace(":00", "h").replace(":", "h");
 const relogio = () => new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ });
 const geral = d => expediente.filter(h => h.professional_id === null && h.weekday === d)
     .sort((a, b) => a.opening_time.localeCompare(b.opening_time));
+let fechados = new Map(); // "AAAA-MM-DD" -> motivo
+const somarDias = (iso, n) => new Date(Date.parse(iso + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 const textoDia = d => geral(d).map(h => `${curta(h.opening_time)} às ${curta(h.closing_time)}`).join(" e ") || "Fechado";
 
 function pintarExpediente() {
@@ -105,15 +107,21 @@ function pintarExpediente() {
         el("dt", { textContent: g.dias.length > 1 ? `${NOMES[g.dias[0]]} a ${NOMES[g.dias.at(-1)].toLowerCase()}` : NOMES[g.dias[0]] }),
         el("dd", { textContent: g.texto }))));
 
+    const proximos = [...fechados].filter(([dia]) => dia >= diaSP(agora) && dia <= somarDias(diaSP(agora), 30));
+    $("#diasFechados").textContent = proximos.length ? "Não abrimos em " + proximos.map(([dia, motivo]) =>
+        dia.split("-").reverse().slice(0, 2).join("/") + (motivo ? ` (${motivo})` : "")).join(", ") + "." : "";
+
     const situacao = $("#situacao");
-    const aberto = geral(hoje).find(h => agoraHora >= h.opening_time.slice(0, 5) && agoraHora < h.closing_time.slice(0, 5));
+    const hojeISO = diaSP(agora);
+    const aberto = !fechados.has(hojeISO) && geral(hoje).find(h => agoraHora >= h.opening_time.slice(0, 5) && agoraHora < h.closing_time.slice(0, 5));
     situacao.classList.toggle("aberta", !!aberto);
     if (aberto) { situacao.textContent = `Aberto agora, fecha às ${curta(aberto.closing_time)}`; return; }
-    for (let i = 0; i <= 7; i++) {
+    for (let i = 0; i <= 14; i++) {
         const d = (hoje + i) % 7;
         const prox = geral(d).find(h => i > 0 || h.opening_time.slice(0, 5) > agoraHora);
-        if (!prox) continue;
-        const quando = i === 0 ? "hoje" : i === 1 ? "amanhã" : NOMES[d].toLowerCase();
+        if (!prox || fechados.has(somarDias(hojeISO, i))) continue;
+        const quando = i === 0 ? "hoje" : i === 1 ? "amanhã" : i < 7 ? NOMES[d].toLowerCase()
+            : "em " + somarDias(hojeISO, i).split("-").reverse().slice(0, 2).join("/");
         situacao.textContent = `Fechado agora. Abre ${quando} às ${curta(prox.opening_time)}`;
         return;
     }
@@ -197,7 +205,7 @@ function pintarDias() {
     const dias = Array.from({ length: 21 }, (_, i) => {
         const d = new Date(base.getTime() + i * 864e5);
         const encerrado = i === 0 && !geral(d.getUTCDay()).some(h => relogio() < h.closing_time.slice(0, 5));
-        return { iso: d.toISOString().slice(0, 10), d, fechado: !abertos.has(d.getUTCDay()) || encerrado };
+        return { iso: d.toISOString().slice(0, 10), d, fechado: !abertos.has(d.getUTCDay()) || encerrado || fechados.has(d.toISOString().slice(0, 10)) };
     });
     if (!dias.some(x => x.iso === escolha.dia && !x.fechado)) escolha.dia = dias.find(x => !x.fechado)?.iso || null;
     const parte = (d, o) => d.toLocaleDateString("pt-BR", { ...o, timeZone: "UTC" }).replace(".", "");
@@ -289,6 +297,9 @@ form.addEventListener("submit", async e => {
 
 /* ---------- Dados do banco ---------- */
 async function carregar() {
+    // se esta consulta falhar, o banco ainda recusa os dias fechados
+    fechados = await api("/rest/v1/closed_dates?select=day,reason&order=day")
+        .then(l => new Map(l.map(x => [x.day, x.reason])), () => new Map());
     try {
         const [s, b, h] = await Promise.all([
             api("/rest/v1/services?select=id,name,description,price,duration_minutes&active=eq.true&order=price"),

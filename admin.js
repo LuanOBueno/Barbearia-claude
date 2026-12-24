@@ -20,6 +20,40 @@ function fecharSessao(mensagem = "") {
     aviso.textContent = mensagem;
 }
 
+async function carregarFechados() {
+    const hoje = diaSP(new Date());
+    $("#formFechado").elements.dia.min = hoje;
+    const dias = await api(`/rest/v1/closed_dates?select=day,reason&day=gte.${hoje}&order=day`, { token });
+    $("#listaFechados").replaceChildren(...dias.map(d => {
+        const data = d.day.split("-").reverse().join("/");
+        const reabrir = el("button", { type: "button", className: "btn btn-linha btn-mini", textContent: "Reabrir" });
+        reabrir.setAttribute("aria-label", "Reabrir " + data);
+        reabrir.addEventListener("click", async () => {
+            try {
+                await api("/rest/v1/closed_dates?day=eq." + d.day, { metodo: "DELETE", token });
+                await carregarFechados();
+                aviso.textContent = data + " reaberto.";
+            } catch (erro) { aviso.textContent = "Não foi reaberto: " + erro.message; }
+        });
+        return el("li", {}, el("span", { textContent: d.reason ? `${data}, ${d.reason}` : data }), reabrir);
+    }));
+}
+
+$("#formFechado").addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.target, dia = form.elements.dia.value;
+    try {
+        const marcados = await api(`/rest/v1/appointments?select=id&status=in.(pending,confirmed)&starts_at=gte.${dia}T00:00:00-03:00&starts_at=lte.${dia}T23:59:59-03:00`, { token });
+        if (marcados.length && !confirm(`Há ${marcados.length} horário(s) marcado(s) nesse dia. Eles não são cancelados sozinhos. Fechar mesmo assim?`)) return;
+        await api("/rest/v1/closed_dates", { corpo: { day: dia, reason: form.elements.motivo.value.trim() || null }, token });
+        form.reset();
+        await carregarFechados();
+        aviso.textContent = "Dia fechado.";
+    } catch (erro) {
+        aviso.textContent = erro.codigo === "23505" ? "Esse dia já está fechado." : "Não foi salvo: " + erro.message;
+    }
+});
+
 async function carregar(silencioso) {
     if (!token) return;
     if (!silencioso) aviso.textContent = "Carregando...";
@@ -64,7 +98,9 @@ function cartao(a) {
                 aviso.textContent = "Situação salva.";
             } catch (erro) {
                 await carregar(true);
-                aviso.textContent = "Não foi salvo: " + erro.message;
+                aviso.textContent = erro.codigo === "23P01"
+                    ? "Não foi salvo: outro cliente já ocupa esse horário."
+                    : "Não foi salvo: " + erro.message;
             }
         });
         return b;
@@ -97,6 +133,7 @@ login.addEventListener("submit", async e => {
             login.hidden = true;
             agenda.hidden = botaoSair.hidden = false;
             await carregar();
+            await carregarFechados();
         }
     } catch {
         aviso.textContent = "Não foi possível entrar. Confira o e-mail e a senha.";
