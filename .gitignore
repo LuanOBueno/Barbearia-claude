@@ -1,0 +1,15 @@
+
+# Arquivos de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Configurações locais da Vercel
+.vercel/
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db

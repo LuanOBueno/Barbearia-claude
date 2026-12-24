@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#060504">
+    <title>Agenda | Barbearia Elite</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+<header class="topo solido">
+    <a class="marca" href="index.html"><span class="selo" aria-hidden="true">E</span>Barbearia Elite</a>
+    <button class="btn btn-linha btn-mini" id="sair" type="button" hidden>Sair</button>
+</header>
+<main>
+    <form id="login" class="login">
+        <h1 class="folha">Agenda da casa</h1>
+        <label class="campo">E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label class="campo">Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+        <button class="btn btn-ouro">Entrar</button>
+    </form>
+    <div id="agenda" hidden>
+        <div class="agenda-cabeca">
+            <h1 class="folha">Agenda</h1>
+            <p id="resumo"></p>
+            <button class="btn btn-linha btn-mini" id="atualizar" type="button">Atualizar</button>
+        </div>
+        <div id="lista"></div>
+    </div>
+    <p id="aviso" class="aviso" role="status"></p>
+</main>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

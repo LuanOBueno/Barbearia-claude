@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Barbearia Elite: corte masculino e barba com hora marcada. Veja os preços e agende online.">
+    <meta name="theme-color" content="#060504">
+    <meta property="og:title" content="Barbearia Elite">
+    <meta property="og:description" content="Corte e barba com hora marcada.">
+    <title>Barbearia Elite | Corte e barba com hora marcada</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo" id="topo">
+    <a class="marca" href="#inicio"><span class="selo" aria-hidden="true">E</span>Barbearia Elite</a>
+    <button id="menuBtn" class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    <nav id="menu">
+        <a href="#servicos">Serviços</a>
+        <a href="#casa">A casa</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#visita">Horários</a>
+        <a class="btn btn-ouro btn-mini" href="#agendar">Agendar</a>
+    </nav>
+</header>
+
+<main id="conteudo">
+    <section id="inicio" class="abertura">
+        <img class="fundo" src="https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&amp;fit=crop&amp;w=1600&amp;q=70" srcset="https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w, https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w, https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&amp;fit=crop&amp;w=2200&amp;q=70 2200w" sizes="100vw" alt="" fetchpriority="high">
+        <div class="moldura" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="abertura-texto">
+            <h1 class="folha">Seu estilo começa aqui.</h1>
+            <p>Corte e barba com hora marcada. Escolha o serviço e o horário pelo celular, sem precisar ligar.</p>
+            <div class="acoes">
+                <a class="btn btn-ouro btn-destaque" href="#agendar">Agendar horário</a>
+                <a class="btn btn-linha" href="#servicos">Ver preços</a>
+            </div>
+            <p class="situacao" id="situacao">Segunda a sábado, a partir das 09h</p>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <div class="cabeca revela"><h2>Serviços e preços</h2><p>Escolha o serviço e agende direto daqui.</p></div>
+        <div class="servicos-grade">
+            <ul id="listaServicos" class="cardapio">
+                <li data-foto="corte">
+                    <img class="miniatura" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&amp;fit=crop&amp;w=700&amp;q=70" alt="" loading="lazy">
+                    <div><h3>Corte masculino</h3><p>Corte moderno e personalizado.</p><small>30 min</small></div>
+                    <div class="preco"><b>R$ 40,00</b><a class="btn btn-linha btn-mini" href="#agendar">Agendar</a></div>
+                </li>
+                <li data-foto="barba">
+                    <img class="miniatura" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&amp;fit=crop&amp;w=700&amp;q=70" alt="" loading="lazy">
+                    <div><h3>Barba</h3><p>Modelagem e acabamento.</p><small>30 min</small></div>
+                    <div class="preco"><b>R$ 25,00</b><a class="btn btn-linha btn-mini" href="#agendar">Agendar</a></div>
+                </li>
+                <li data-foto="combo">
+                    <img class="miniatura" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&amp;fit=crop&amp;w=700&amp;q=70" alt="" loading="lazy">
+                    <div><h3>Corte + Barba</h3><p>O visual completo.</p><small>60 min</small></div>
+                    <div class="preco"><b>R$ 55,00</b><a class="btn btn-linha btn-mini" href="#agendar">Agendar</a></div>
+                </li>
+            </ul>
+            <div class="vitrine" aria-hidden="true">
+                <img data-foto="corte" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" loading="lazy" class="ativa">
+                <img data-foto="barba" src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" loading="lazy">
+                <img data-foto="combo" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="" loading="lazy">
+            </div>
+        </div>
+        <div class="oferta revela">
+            <p><strong class="folha">Corte masculino por R$ 30</strong> em vez de R$ 40. Confirme a oferta pelo WhatsApp.</p>
+            <a class="btn btn-linha" href="#visita" data-wa="Olá! Quero a oferta do corte por R$ 30.">Quero a oferta</a>
+        </div>
+    </section>
+
+    <section id="agendar" class="agendar">
+        <div class="cabeca revela"><h2>Agende seu horário</h2><p>Três passos. A barbearia confirma pelo WhatsApp.</p></div>
+        <div class="mesa">
+            <div class="painel-agenda">
+                <form id="formAgenda" novalidate>
+                    <ol class="passos"><li class="atual">Serviço</li><li>Dia e horário</li><li>Seus dados</li></ol>
+                    <div class="passo">
+                        <fieldset><legend>Qual serviço?</legend><div id="opServicos" class="opcoes">Carregando...</div></fieldset>
+                        <fieldset id="campoBarbeiro" hidden><legend>Com quem?</legend><div id="opBarbeiros" class="fichas"></div></fieldset>
+                    </div>
+                    <div class="passo" hidden>
+                        <fieldset><legend>Qual dia?</legend><div id="opDias" class="dias"></div></fieldset>
+                        <fieldset><legend>Horários livres</legend><div id="opHoras" aria-live="polite"></div></fieldset>
+                    </div>
+                    <div class="passo" hidden>
+                        <label class="campo">Seu nome<input name="nome" autocomplete="name" maxlength="80"></label>
+                        <label class="campo">WhatsApp com DDD<input name="telefone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="16" placeholder="(11) 98888-7777"></label>
+                        <p class="discreto">Seu nome e telefone são usados para confirmar o horário.</p>
+                    </div>
+                    <p id="aviso" class="aviso" role="alert"></p>
+                    <div class="navegar">
+                        <button type="button" class="btn btn-linha" id="voltar" hidden>Voltar</button>
+                        <button type="submit" class="btn btn-ouro" id="avancar">Continuar</button>
+                    </div>
+                </form>
+                <div id="feito" class="feito" hidden>
+                    <svg class="sinal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" pathLength="1"/><path d="M24 41l11 11 22-23" pathLength="1"/></svg>
+                    <h3 tabindex="-1">Horário reservado</h3>
+                    <p id="feitoTexto"></p>
+                    <a class="btn btn-ouro" id="feitoWa" target="_blank" rel="noopener noreferrer">Confirmar pelo WhatsApp</a>
+                    <button class="btn btn-linha" type="button" id="outro">Agendar outro</button>
+                </div>
+                <div id="semAgenda" class="feito" hidden>
+                    <h3>Agende pelo WhatsApp</h3>
+                    <p>O agendamento online não respondeu agora.</p>
+                    <a class="btn btn-ouro" href="#visita" data-wa="Olá! Quero agendar um horário.">Chamar no WhatsApp</a>
+                </div>
+            </div>
+            <aside class="comanda" aria-label="Resumo do agendamento">
+                <h3>Seu horário</h3>
+                <dl>
+                    <div><dt>Serviço</dt><dd id="rServico">A escolher</dd></div>
+                    <div><dt>Com</dt><dd id="rBarbeiro">A escolher</dd></div>
+                    <div><dt>Quando</dt><dd id="rQuando">A escolher</dd></div>
+                    <div class="total"><dt>Total</dt><dd id="rTotal">R$ 0,00</dd></div>
+                </dl>
+            </aside>
+        </div>
+    </section>
+
+    <section id="casa" class="casa">
+        <figure class="revela"><img class="paralaxe" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Cadeira de barbeiro em couro preto diante de parede de tijolos" loading="lazy"></figure>
+        <div class="revela">
+            <h2>Mais que um corte, uma experiência.</h2>
+            <p>Na Barbearia Elite, cada detalhe faz a diferença. Queremos oferecer qualidade, conforto e um atendimento especial para cada cliente.</p>
+            <p>Trabalhamos com profissionais dedicados e acompanhamos as tendências do mundo da barbearia.</p>
+            <a class="btn btn-linha" href="#agendar">Agendar horário</a>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <div class="cabeca revela"><h2>Galeria</h2><p>Imagens ilustrativas.</p></div>
+        <div class="mosaico">
+            <button type="button" class="revela" aria-label="Ampliar foto: Máquinas, tesoura e pente sobre ardósia"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Máquinas, tesoura e pente sobre ardósia" loading="lazy"></button>
+            <button type="button" class="revela" aria-label="Ampliar foto: Barbeiro cortando o cabelo de um cliente"><img src="https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Barbeiro cortando o cabelo de um cliente" loading="lazy"></button>
+            <button type="button" class="revela" aria-label="Ampliar foto: Barba sendo aparada com tesoura, em preto e branco"><img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Barba sendo aparada com tesoura, em preto e branco" loading="lazy"></button>
+            <button type="button" class="revela" aria-label="Ampliar foto: Tesouras de barbeiro"><img src="https://images.unsplash.com/photo-1621607512022-6aecc4fed814?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Tesouras de barbeiro" loading="lazy"></button>
+            <button type="button" class="revela" aria-label="Ampliar foto: Barbeiros atendendo em um salão moderno"><img src="https://images.unsplash.com/photo-1759134198561-e2041049419c?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Barbeiros atendendo em um salão moderno" loading="lazy"></button>
+            <button type="button" class="revela" aria-label="Ampliar foto: Cadeira de barbeiro diante do espelho"><img src="https://images.unsplash.com/photo-1702865272115-5afdbae975af?auto=format&amp;fit=crop&amp;w=900&amp;q=70" alt="Cadeira de barbeiro diante do espelho" loading="lazy"></button>
+        </div>
+        <dialog id="lupa" class="lupa" aria-label="Foto ampliada">
+            <img id="lupaImg" alt="">
+            <div>
+                <button type="button" class="btn btn-linha btn-mini" id="anterior">Anterior</button>
+                <button type="button" class="btn btn-ouro btn-mini" id="fechar">Fechar</button>
+                <button type="button" class="btn btn-linha btn-mini" id="proxima">Próxima</button>
+            </div>
+        </dialog>
+    </section>
+
+    <section id="visita" class="visita">
+        <div class="revela">
+            <h2>Horário de funcionamento</h2>
+            <dl class="horarios" id="listaHorarios">
+                <div><dt>Segunda a sexta</dt><dd>09h às 19h</dd></div>
+                <div><dt>Sábado</dt><dd>09h às 17h</dd></div>
+                <div><dt>Domingo</dt><dd>Fechado</dd></div>
+            </dl>
+            <p id="endereco" class="endereco" hidden></p>
+            <a class="btn btn-ouro" href="#visita" data-wa="Olá! Vim pelo site.">Falar pelo WhatsApp</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p class="marca-grande folha">Barbearia Elite</p>
+    <p>© 2026 Barbearia Elite</p>
+    <a href="admin.html">Área da barbearia</a>
+</footer>
+
+<div class="barra-movel" id="barra">
+    <a class="btn btn-ouro" href="#agendar">Agendar horário</a>
+    <a class="btn btn-linha" href="#visita" data-wa="Olá! Vim pelo site.">WhatsApp</a>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
