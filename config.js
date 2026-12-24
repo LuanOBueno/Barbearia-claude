@@ -1,8 +1,8 @@
 // Tudo o que muda de uma barbearia para outra. Valores públicos: quem protege os
 // dados são as permissões e o RLS do Supabase. Nunca coloque aqui a chave service_role.
 const CONFIG = {
-    url: "https://aqslfyeforrdfjjicwhm.supabase.co",
-    chave: "sb_publishable_9Gi315KbXx9V5GM9epgKrA_E5MD7f7R",
+    url: "https://vwxrkxpzrlauunkicbcd.supabase.co",
+    chave: "sb_publishable_0MWeZ6IH29VTHuaq1wX8bQ_qGpVggEY",
     whatsapp: "5511999999999", // TROCAR pelo número real, com 55 e DDD
     endereco: ""               // opcional: aparece em "Horários" quando preenchido
 };
