@@ -85,6 +85,18 @@ alter table public.working_hours enable row level security;
 alter table public.appointments enable row level security;
 alter table public.closed_dates enable row level security;
 
+create function private.is_admin()
+returns boolean language sql stable security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.profiles
+    where user_id = (select auth.uid()) and role = 'admin'
+  );
+$$;
+revoke all on function private.is_admin() from public, anon;
+grant execute on function private.is_admin() to authenticated;
+
+
 create policy "Usuario ve o proprio perfil" on public.profiles
   for select to authenticated using (user_id = (select auth.uid()));
 
@@ -145,17 +157,6 @@ grant select on public.profiles to authenticated;
 alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
 alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated;
 alter default privileges for role postgres in schema public revoke all on functions from anon, authenticated;
-
-create function private.is_admin()
-returns boolean language sql stable security definer set search_path = ''
-as $$
-  select exists (
-    select 1 from public.profiles
-    where user_id = (select auth.uid()) and role = 'admin'
-  );
-$$;
-revoke all on function private.is_admin() from public, anon;
-grant execute on function private.is_admin() to authenticated;
 
 create function private.get_available_slots(p_service uuid, p_professional uuid, p_date date)
 returns setof timestamptz
